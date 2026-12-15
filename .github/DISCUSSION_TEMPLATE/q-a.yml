@@ -1,0 +1,51 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A question about using an AIPE tool or data set. English or Chinese, as you prefer.
+        关于使用 AIPE 工具或数据的问题。中文或英文均可。
+
+        This post is public and permanent. Do not include confidential material or personal data.
+        本帖公开且长期保留。请勿包含保密材料或个人信息。
+  - type: dropdown
+    id: sub-project
+    attributes:
+      label: Sub-project / 子项目
+      multiple: true
+      options:
+        - "Not sure / 不确定"
+        - "AIPE Academy"
+        - "AIPE CAD Agent"
+        - "AIPE Core"
+        - "AIPE Doc"
+        - "AIPE Electrical Design"
+        - "AIPE Field Simulation"
+        - "AIPE IEEE Paper Agent"
+        - "AIPE Magnetics Database"
+        - "AIPE Magnetics Design"
+        - "Open Engineering Tool Catalogue"
+        - "AIPE PCB Agent"
+        - "AIPE Labs Presentation"
+        - "AIPE Registry"
+        - "AIPE Semiconductor Database"
+        - "AIPE Simulation Skills"
+        - "AIPE Sketcher"
+        - "AIPE Thermal Design"
+        - "AIPE Workflows"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / 版本
+      description: The release tag or package version you use. / 你使用的发布标签或软件包版本。
+      placeholder: "v0.5.0"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: Question / 问题
+      description: What you ran or looked up, what you got, what you expected. / 你运行或查询了什么，得到了什么，期望的是什么。
+    validations:
+      required: true

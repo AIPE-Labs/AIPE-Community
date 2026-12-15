@@ -1,0 +1,43 @@
+# The curated list of community requests. Format: aipe.community/requests/1
+# (schema/requests.schema.json). How entries get here: docs/triage.md.
+#
+# After every edit:  python scripts/validate.py && python scripts/build.py
+#
+# Rules in short
+#   - No names of people and no e-mail addresses anywhere. The link to the
+#     post is the attribution.
+#   - Vote counts are not stored.
+#   - next_id only ever grows: take it for a new entry, then add one.
+#     An id is never reused, also not after an entry was removed.
+#   - status: received -> accepted | declined (decision required)
+#             accepted -> in_progress -> released (release required)
+#             duplicate (duplicate_of required)
+#     accepted and declined are the owner's decision for each entry.
+#
+# Example entry (remove the leading "# " to use it as a template):
+#
+# - id: REQ-0001
+#   title: Core-loss data for a nanocrystalline material at 20 kHz
+#   summary: Measured core-loss tables for a nanocrystalline tape-wound core between 10 kHz and 50 kHz at 25 and 100 degC, to design a medium-frequency transformer.
+#   summary_zh: 需要某纳米晶带绕磁芯在 10 kHz 至 50 kHz、25 和 100 摄氏度下的实测磁芯损耗表，用于中频变压器设计。
+#   kind: data                      # feature | data | correction | documentation | question
+#   capabilities: [aipe.magnetics-database]
+#   # capabilities_note: required when capabilities is empty; says why
+#   sources:
+#     - channel: discussion
+#       number: 12
+#       url: https://github.com/AIPE-Labs/AIPE-Community/discussions/12
+#       date: 2026-12-20         # date posted
+#     # - channel: email         # date received; nothing else
+#     #   date: 2026-12-22
+#   status: released                # received | accepted | in_progress | released | declined | duplicate
+#   decision: Accepted because an openly licensed measurement set exists.
+#   release:
+#     repository: AIPE-Labs/AIPE-Magnetics-Database
+#     tag: v0.6.0
+#   # duplicate_of: REQ-0000       # only with status duplicate
+#   updated: 2027-01-15
+
+schema: aipe.community/requests/1
+next_id: 1
+requests: []

@@ -1,0 +1,100 @@
+{
+  "source": {
+    "repository": "AIPE-Labs/AIPE-Registry",
+    "tag": "v0.3.7",
+    "commit": "60362c9bb503cea66bb9e8413083b1de0021cdba",
+    "file": "generated/aipe.json"
+  },
+  "capabilities": [
+    {
+      "id": "aipe.academy",
+      "name": "AIPE Academy",
+      "repository": "https://github.com/FulongLi/AIPE-Academy"
+    },
+    {
+      "id": "aipe.cad-agent",
+      "name": "AIPE CAD Agent",
+      "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent"
+    },
+    {
+      "id": "aipe.core",
+      "name": "AIPE Core",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Core"
+    },
+    {
+      "id": "aipe.doc",
+      "name": "AIPE Doc",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Doc"
+    },
+    {
+      "id": "aipe.electrical-design",
+      "name": "AIPE Electrical Design",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design"
+    },
+    {
+      "id": "aipe.field-simulation",
+      "name": "AIPE Field Simulation",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation"
+    },
+    {
+      "id": "aipe.ieee-paper-agent",
+      "name": "AIPE IEEE Paper Agent",
+      "repository": "https://github.com/FulongLi/AIPE-IEEE-Paper-Agent"
+    },
+    {
+      "id": "aipe.magnetics-database",
+      "name": "AIPE Magnetics Database",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database"
+    },
+    {
+      "id": "aipe.magnetics-design",
+      "name": "AIPE Magnetics Design",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design"
+    },
+    {
+      "id": "aipe.open-source-catalogue",
+      "name": "Open Engineering Tool Catalogue",
+      "repository": "https://github.com/FulongLi/awesome-open-source-power-electronics"
+    },
+    {
+      "id": "aipe.pcb-agent",
+      "name": "AIPE PCB Agent",
+      "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent"
+    },
+    {
+      "id": "aipe.presentation",
+      "name": "AIPE Labs Presentation",
+      "repository": "https://github.com/FulongLi/Spirit-Connect-AIPE-Labs"
+    },
+    {
+      "id": "aipe.registry",
+      "name": "AIPE Registry",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Registry"
+    },
+    {
+      "id": "aipe.semiconductor-database",
+      "name": "AIPE Semiconductor Database",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database"
+    },
+    {
+      "id": "aipe.simulation-skills",
+      "name": "AIPE Simulation Skills",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills"
+    },
+    {
+      "id": "aipe.sketch",
+      "name": "AIPE Sketcher",
+      "repository": "https://github.com/FulongLi/AIPE-Sketcher"
+    },
+    {
+      "id": "aipe.thermal-design",
+      "name": "AIPE Thermal Design",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design"
+    },
+    {
+      "id": "aipe.workflows",
+      "name": "AIPE Workflows",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Workflows"
+    }
+  ]
+}

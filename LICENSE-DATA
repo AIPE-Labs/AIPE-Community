@@ -1,0 +1,24 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 AIPE Labs
+
+This licence applies to the curated list of community requests and its
+summaries (the directories requests/ and generated/) and to the documentation
+of this repository (README.md, README.zh.md, docs/).
+
+You may share and adapt this material for any purpose, also commercially,
+provided that you give appropriate credit to AIPE Labs, link to the licence
+and indicate whether changes were made.
+
+The full legal text of the licence:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Not covered by this licence:
+
+- Code (scripts/, tests/, schema/, .github/): MIT, see LICENSE.
+- Posts in the Discussions of this repository and their copies on the branch
+  "inbox": they remain their authors' and are published under GitHub's Terms
+  of Service.
+- The name AIPE and its logos.

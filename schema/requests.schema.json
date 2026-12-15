@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIPE-Labs/AIPE-Community/blob/main/schema/requests.schema.json",
+  "title": "AIPE community requests, format aipe.community/requests/1",
+  "description": "One schema for the curated source (requests/requests.yaml, which carries next_id) and for the published file (generated/requests.json, which carries registry and counts). Rules that span several fields or entries are checked by scripts/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "requests"],
+  "properties": {
+    "schema": {"const": "aipe.community/requests/1"},
+    "next_id": {
+      "description": "Source only. Number of the next REQ id to hand out. Only ever grows, so an id is never reused, also not after an entry was removed.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "registry": {
+      "description": "Published file only. The Registry release whose capability ids the entries refer to.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "commit"],
+      "properties": {
+        "repository": {"type": "string"},
+        "tag": {"type": "string"},
+        "commit": {"type": "string"}
+      }
+    },
+    "counts": {
+      "description": "Published file only. Number of entries per status.",
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "requests": {"type": "array", "items": {"$ref": "#/$defs/request"}}
+  },
+  "$defs": {
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "line": {"type": "string", "minLength": 1, "pattern": "^[^\\n\\r@]*$"},
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["channel", "number", "url", "date"],
+          "properties": {
+            "channel": {"const": "discussion"},
+            "number": {"type": "integer", "minimum": 1},
+            "url": {"type": "string", "pattern": "^https://github\\.com/AIPE-Labs/AIPE-Community/discussions/[1-9][0-9]*$"},
+            "date": {"$ref": "#/$defs/date", "description": "Date the post was made (UTC)."}
+          }
+        },
+        {
+          "description": "A request that arrived by email. Date only: no name, no address.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["channel", "date"],
+          "properties": {
+            "channel": {"const": "email"},
+            "date": {"$ref": "#/$defs/date", "description": "Date the message was received."}
+          }
+        }
+      ]
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "summary", "kind", "capabilities", "sources", "status", "updated"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^REQ-[0-9]{4,}$"},
+        "title": {"allOf": [{"$ref": "#/$defs/line"}, {"maxLength": 100}]},
+        "summary": {"allOf": [{"$ref": "#/$defs/line"}, {"maxLength": 600}], "description": "English, in the curator's words. No names of people."},
+        "summary_zh": {"allOf": [{"$ref": "#/$defs/line"}, {"maxLength": 600}]},
+        "kind": {"enum": ["feature", "data", "correction", "documentation", "question"]},
+        "capabilities": {
+          "description": "Registry capability ids, checked against registry/capabilities.json. May be empty, then capabilities_note says why.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^aipe\\.[a-z0-9-]+$"}
+        },
+        "capabilities_note": {"$ref": "#/$defs/line"},
+        "sources": {
+          "description": "The original posts. The first is the earliest; later posts asking for the same thing are added here instead of opening a new entry.",
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source"}
+        },
+        "status": {"enum": ["received", "accepted", "in_progress", "released", "declined", "duplicate"]},
+        "decision": {"allOf": [{"$ref": "#/$defs/line"}, {"maxLength": 300}], "description": "One sentence giving the reason. Required for declined."},
+        "duplicate_of": {"type": "string", "pattern": "^REQ-[0-9]{4,}$"},
+        "release": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repository", "tag"],
+          "properties": {
+            "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+            "tag": {"type": "string", "pattern": "^[A-Za-z0-9_.+-]+$"}
+          }
+        },
+        "updated": {"$ref": "#/$defs/date"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "declined"}}}, "then": {"required": ["decision"]}},
+        {"if": {"properties": {"status": {"const": "released"}}}, "then": {"required": ["release"]}, "else": {"not": {"required": ["release"]}}},
+        {"if": {"properties": {"status": {"const": "duplicate"}}}, "then": {"required": ["duplicate_of"]}, "else": {"not": {"required": ["duplicate_of"]}}},
+        {"if": {"properties": {"capabilities": {"maxItems": 0}}}, "then": {"required": ["capabilities_note"]}}
+      ]
+    }
+  }
+}
