@@ -1,0 +1,77 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you want from AIPE: a feature, data, a correction, better documentation. English or Chinese, as you prefer.
+        告诉我们你希望 AIPE 提供什么：功能、数据、勘误或更好的文档。中文或英文均可。
+
+        This post is public and permanent. Do not include confidential or employer-owned material, files you may not redistribute (copied datasheets, other people's measurement data), or personal data.
+        本帖公开且长期保留。请勿包含保密或属于雇主的材料、你无权再分发的文件（如复制的数据手册、他人的测量数据）或个人信息。
+  - type: dropdown
+    id: sub-project
+    attributes:
+      label: Sub-project / 子项目
+      description: Which part of AIPE is this about? Several may be chosen. / 与 AIPE 的哪一部分有关？可多选。
+      multiple: true
+      options:
+        - "Not sure / 不确定"
+        - "AIPE Academy"
+        - "AIPE CAD Agent"
+        - "AIPE Core"
+        - "AIPE Doc"
+        - "AIPE Electrical Design"
+        - "AIPE Field Simulation"
+        - "AIPE IEEE Paper Agent"
+        - "AIPE Magnetics Database"
+        - "AIPE Magnetics Design"
+        - "Open Engineering Tool Catalogue"
+        - "AIPE PCB Agent"
+        - "AIPE Labs Presentation"
+        - "AIPE Registry"
+        - "AIPE Semiconductor Database"
+        - "AIPE Simulation Skills"
+        - "AIPE Sketcher"
+        - "AIPE Thermal Design"
+        - "AIPE Workflows"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind / 类型
+      options:
+        - "Feature / 功能"
+        - "Data / 数据"
+        - "Correction / 勘误"
+        - "Documentation / 文档"
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need / 你需要什么
+      description: Be specific - name the part, material, topology or operating point. / 请具体说明：器件型号、材料、拓扑或工作点。
+      placeholder: "Core-loss data for <material> from 10 kHz to 50 kHz at 25 and 100 degC"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why / 为什么需要
+      description: What are you trying to design or decide, and what stops you today? / 你想设计或决定什么？目前卡在哪里？
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example / 示例
+      description: A concrete case - the command you ran and what you expected, or the values you would look up. / 一个具体的例子：你运行的命令和期望的结果，或你想查询的数值。
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before posting / 发布前确认
+      options:
+        - label: Nothing here is confidential, and I may share everything I included. I agree that this idea may be summarised in AIPE's public request list and implemented in AIPE's open projects. / 以上内容不涉密，且我有权分享；我同意该想法可被摘要收录到 AIPE 的公开需求清单，并在 AIPE 的开源项目中实现。
+          required: true

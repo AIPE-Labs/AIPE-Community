@@ -1,0 +1,70 @@
+name: Mirror discussions to the inbox branch
+
+# Copies the public Discussions of this repository to discussions/<number>.json
+# on the branch "inbox", so that they can be read with plain git.
+#
+# - The branch "inbox" always holds ONE commit: the current state of all
+#   discussions. A post that was edited or deleted on GitHub is therefore also
+#   gone from the branch after the next run. The branch is replaced by force.
+# - This workflow writes to refs/heads/inbox and to nothing else. Never to main.
+# - Post text is untrusted. No ${{ github.event.* }} value is used in any
+#   script below; the export script reads the posts through the API and
+#   stores them as JSON strings.
+# - Votes do not trigger a run: upvote counts are as of the last run.
+#   "Run workflow" on the Actions page refreshes them.
+
+on:
+  discussion:
+    types: [created, edited, deleted, transferred, category_changed, answered, unanswered, closed, reopened]
+  discussion_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-discussions
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.repository == 'AIPE-Labs/AIPE-Community'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      discussions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Export all discussions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/mirror_discussions.py --out "$RUNNER_TEMP/export"
+      - name: Replace the inbox branch with the export
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan inbox-snapshot
+          git rm -rfq --cached .
+          git clean -fdxq
+          cp -r "$RUNNER_TEMP/export/discussions" discussions
+          git add -A discussions
+          git commit -q --allow-empty -m "Snapshot of the discussions"
+          new_tree="$(git rev-parse 'HEAD^{tree}')"
+          old_tree=""
+          if git fetch -q --depth 1 origin refs/heads/inbox; then
+            old_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
+          fi
+          if [ "$new_tree" = "$old_tree" ]; then
+            echo "inbox is already up to date"
+            exit 0
+          fi
+          git push -q --force origin HEAD:refs/heads/inbox
+          echo "inbox updated: $(find discussions -name '*.json' | wc -l) discussions"

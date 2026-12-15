@@ -1,0 +1,17 @@
+{
+  "schema": "aipe.community/requests/1",
+  "registry": {
+    "repository": "AIPE-Labs/AIPE-Registry",
+    "tag": "v0.3.7",
+    "commit": "60362c9bb503cea66bb9e8413083b1de0021cdba"
+  },
+  "counts": {
+    "received": 0,
+    "accepted": 0,
+    "in_progress": 0,
+    "released": 0,
+    "declined": 0,
+    "duplicate": 0
+  },
+  "requests": []
+}
